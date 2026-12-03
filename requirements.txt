@@ -1,0 +1,2 @@
+# O app só usa a biblioteca padrão do Python (3.11+). Em 3.9/3.10 precisa do tomli.
+tomli>=2.0; python_version < "3.11"

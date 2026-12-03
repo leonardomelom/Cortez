@@ -1,0 +1,37 @@
+{
+ "selo": "CURIOSIDADE",
+ "titulo": [
+  "ELE QUERIA SER",
+  "ABDUZIDO NO GTA 6"
+ ],
+ "credito": "twitch.tv/alanzoka",
+ "fonte": "clipes/2832948349.mp4",
+ "blocos": [
+  {
+   "fala": "Olha o que aconteceu com o Alan no GTA seis.",
+   "ini": 0
+  },
+  {
+   "reacao": [
+    5.5,
+    12.5
+   ],
+   "legenda": "Me acordou! Caralho!"
+  },
+  {
+   "fala": "Ele aparece abraçado com um alienígena, vê o bicho flutuando, e depois disso tudo, ainda sai querendo mais.",
+   "ini": 12.5
+  },
+  {
+   "reacao": [
+    43.5,
+    52
+   ],
+   "legenda": "Me leva! Me leva! Me leva!"
+  },
+  {
+   "fala": "Tem gente fugindo dos aliens, e tem o Alan. Segue o Marreta Plays pra mais segredos do GTA seis.",
+   "ini": 52
+  }
+ ]
+}

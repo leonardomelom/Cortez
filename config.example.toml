@@ -1,0 +1,85 @@
+# Fábrica de Cortes GTA 6 — configuração
+# Copie para config.toml (o setup.sh faz isso) e ajuste. Segredos (tokens) ficam no .env.
+
+[canal]
+assunto = "GTA 6"
+# Títulos de live que contam como GTA 6. Muita live não diz "GTA 6" no título
+# (o alanzoka usa "VICE CITY BABYYYY"), por isso "vice city" está aqui.
+palavras_chave = ["gta 6", "gta vi", "gta6", "gtavi", "vice city", "leonida"]
+idioma = "pt"                       # idioma da fala (Whisper); "pt" evita erro de detecção
+hashtags_fixas = ["#gta6", "#gtavi", "#cortes"]
+max_hashtags = 5
+# Direção extra para a IA que escolhe os momentos (opcional)
+foco = "reações fortes, sustos, risadas, caos e descobertas no mapa"
+
+# ---------------------------------------------------------------------------
+# Streamers que o app corta. SÓ entra quem tem permissao = true.
+# Antes de marcar true: confira as regras de corte do streamer (bio, painel da
+# Twitch, Discord). Anote onde viu em `regras`. Crédito vai em todo post.
+# plataforma: "twitch" | "youtube" | "kick" (kick e alguns YouTube pedem cookies)
+# ---------------------------------------------------------------------------
+
+[[streamers]]
+nome = "alanzoka"
+plataforma = "twitch"
+canal = "alanzoka"                  # twitch.tv/alanzoka  (YouTube: "@handle")
+instagram = ""                      # ex.: "@alanzoka" — aparece no crédito se preenchido
+permissao = false                   # <- mude para true SÓ depois de conferir as regras
+regras = ""                         # onde você conferiu a permissão (link/print)
+todas_as_lives = false              # true = ignora o filtro de título (streamer só joga GTA 6)
+# Posição fixa da facecam (x,y,largura,altura em frações da tela 16:9). Deixe vazio para
+# detectar sozinho; preencha se o recorte da câmera sair errado. Medido numa live real:
+cam = "0.775,0.45,0.194,0.286"
+
+# [[streamers]]
+# nome = "Outro Streamer"
+# plataforma = "youtube"
+# canal = "@handle"
+# instagram = "@handle"
+# permissao = false
+# regras = ""
+
+[cortes]
+cortes_por_hora = 0.75              # quantos cortes por hora de live
+minimo_por_live = 3
+maximo_por_live = 8
+nota_minima_para_postar = 60        # clipes abaixo disso ficam salvos, mas não vão ao ar
+duracao_min = 15
+duracao_max = 59
+max_idade_horas = 48                # lives mais antigas que isso são ignoradas
+lives_por_streamer = 1              # quantas lives recentes olhar por streamer a cada rodada
+buscar_a_cada_minutos = 120         # de quanto em quanto tempo procura lives novas
+
+[postagem]
+fuso = "America/Sao_Paulo"
+modo = "janelas"                    # "janelas" (horários fixos) ou "asap" (o quanto antes)
+janelas = ["11:30", "14:30", "17:30", "19:30", "21:30", "23:00"]
+horario_ativo = ["09:00", "23:59"]  # usado no modo "asap"
+maximo_por_dia = 6
+intervalo_minimo_minutos = 90
+antecedencia_minutos = 15           # reserva horários pelo menos X min no futuro
+validade_horas = 36                 # clipe que não achou horário em X h é descartado
+atraso_max_minutos = 60             # perdeu a hora (Mac dormindo) por mais que isso: vai para outro horário
+capa_ms = 1000                      # frame usado como capa do Reel (ms do início)
+mostrar_no_feed = true
+
+[instagram]
+# Publica direto na API oficial do Instagram (Meta), de graça. O token vai no .env
+# (INSTAGRAM_TOKEN); o passo a passo para gerar está no README.
+# Trava de segurança: antes de publicar, o app confere de qual conta é o token e PARA
+# tudo se não for esta. Coloque o @ da página de cortes.
+conta_esperada = ""                 # ex.: "cortesgta6br"
+versao_api = "v24.0"
+
+[skill]
+pasta = "~/.claude/skills/stream-clips"
+brain = "claude"                    # quem escolhe os momentos (claude -p na sua assinatura)
+modelo = ""                         # ex.: "sonnet" para gastar menos da assinatura
+cookies = ""                        # ex.: "chrome" (Kick, YouTube que pede login)
+rapido = true                       # encoder de vídeo do Apple Silicon
+# Português precisa do Whisper "base" para transcrever direito ("tiny" sai embolado)
+modelo_transcricao = "base"
+
+[app]
+notificar_mac = true                # notificação do macOS quando publica / dá erro
+manter_clipes_dias = 14             # apaga clipes locais depois de X dias
